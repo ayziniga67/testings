@@ -55,13 +55,18 @@
     #qp-drawer.open { max-height: 750px; opacity: 1; margin-bottom: 14px; }
     .qp-box { background: var(--card); border: 1px solid var(--accent); border-radius: 10px; padding: 10px; }
     .qp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 2px; gap: 6px; }
+    .qp-actions { display: flex; align-items: center; gap: 6px; }
     .qp-title { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
     .qp-close-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 24px; height: 24px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
     .qp-close-btn:hover { background: #ef4444; color: white; border-color: #ef4444; }
     #qp-status { font-size: 0.72rem; color: var(--accent); margin-bottom: 6px; text-align: center; }
 
+    .ext-link-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 4px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: 0.15s; }
+    .ext-link-btn:hover { background: var(--accent); color: var(--text); }
+
     .viewer-wrap { display: none; width: 100%; margin-top: 10px; background: var(--card); border-radius: 12px; border: 1px solid var(--accent); padding: 12px; }
-    #info-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 10px; padding: 0 4px; gap: 8px; }
+    #info-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 10px; padding: 0 4px; gap: 8px; flex-wrap: wrap; }
+    .ms-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     
     /* ZOOM CONTROL STYLING */
     .zoom-controls { display: flex; align-items: center; gap: 3px; background: var(--nav-btn); padding: 4px 6px; border-radius: 8px; border: 1px solid var(--accent); flex-shrink: 0; }
@@ -149,7 +154,7 @@
   </div>
 
   <div id="error-banner"></div>
-  <a id="papacambridge-fallback" class="btn btn-fallback" target="_blank" href="#">OPEN MARKING SCHEME PDF</a>
+  <a id="papacambridge-fallback" class="btn btn-fallback" target="_blank" rel="noopener noreferrer" href="#">OPEN MARKING SCHEME PDF</a>
 
   <!-- VIEWER WRAPPER -->
   <div class="viewer-wrap" id="viewer-wrap">
@@ -171,7 +176,10 @@
       <div class="qp-box">
         <div class="qp-header">
           <span class="qp-title" id="qp-paper-id">Question Paper</span>
-          <button class="qp-close-btn" onclick="closeQuestionPaper()" title="Close Question Paper">✕</button>
+          <div class="qp-actions">
+            <a id="qp-open-link" class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="#">View Full &amp; Download</a>
+            <button class="qp-close-btn" onclick="closeQuestionPaper()" title="Close Question Paper">✕</button>
+          </div>
         </div>
         <div id="qp-status">Loading Question Paper...</div>
         <div id="qp-nav-bar" class="pdf-nav-bar"></div>
@@ -182,7 +190,10 @@
     <!-- MARK SCHEME VIEWER -->
     <div id="info-bar">
         <span id="paper-id" style="color:var(--accent); font-weight:bold;"></span>
-        <span id="match-status" style="font-size:0.75rem; color:var(--text); opacity:0.75;"></span>
+        <div class="ms-meta">
+          <span id="match-status" style="font-size:0.75rem; color:var(--text); opacity:0.75;"></span>
+          <a id="ms-open-link" class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="#">View Full &amp; Download</a>
+        </div>
     </div>
     <div id="pdf-nav-bar" class="pdf-nav-bar"></div>
     <div id="pdf-sections-track" class="pdf-sections-track"></div>
@@ -455,6 +466,13 @@
     return `https://bestexamhelp.com/exam/${levelFolder}/${folderName}-${sub}/${fullYear}/${sub}_${seas}${yr}_${type}_${pap}.pdf`;
   }
 
+  function updateExternalPaperLinks(sub, yr, seas, pap) {
+    const qpLink = document.getElementById('qp-open-link');
+    const msLink = document.getElementById('ms-open-link');
+    if (qpLink) qpLink.href = buildPaperUrl(sub, yr, seas, pap, 'qp');
+    if (msLink) msLink.href = buildPaperUrl(sub, yr, seas, pap, 'ms');
+  }
+
   async function runNativeRenderPipeline() {
     hideError();
     resetZoom();
@@ -467,6 +485,8 @@
     const seas = document.getElementById('seas-input').value.trim().toLowerCase();
     const pap = document.getElementById('pap-input').value.trim();
     const targetQ = document.getElementById('q-input').value.trim() || "1";
+
+    updateExternalPaperLinks(sub, yr, seas, pap);
 
     overlay.style.display = 'flex';
     document.getElementById('viewer-wrap').style.display = 'none';
@@ -615,6 +635,7 @@
     const targetQ = document.getElementById('q-input').value.trim() || "1";
     const key = `${sub}_${seas}${yr}_qp_${pap}`;
 
+    updateExternalPaperLinks(sub, yr, seas, pap);
     document.getElementById('qp-paper-id').innerText = `QP: ${sub} | ${seas.toUpperCase()}${yr} | P${pap} | Q${targetQ}`;
     if (currentQpPdf && currentQpKey === key) return;
 

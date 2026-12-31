@@ -41,8 +41,9 @@
     #error-banner { display: none; width: 100%; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #ef4444; font-size: 0.75rem; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; text-align: center; font-weight: 600; }
     #debug-read { display: none; font-size: 0.6rem; color: var(--card); text-align: center; margin-bottom: 10px; font-family: monospace; overflow: hidden; height: 12px; }
     
-    /* QUESTION PAPER TOGGLE BUTTON & SLIDE-DOWN DRAWER */
-    .qp-toggle-btn { width: 100%; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+    /* UNIVERSAL TOOLBAR & QUESTION PAPER DRAWER */
+    .universal-toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .qp-toggle-btn { flex: 1; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
     .qp-toggle-btn:hover { background: var(--accent); color: var(--text); }
     .qp-toggle-btn.open { background: var(--card); color: var(--accent); border-color: var(--accent); }
     #qp-drawer { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease, margin-bottom 0.3s ease; margin-bottom: 0; }
@@ -58,10 +59,10 @@
     #info-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 10px; padding: 0 4px; gap: 8px; }
     
     /* ZOOM CONTROL STYLING */
-    .zoom-controls { display: flex; align-items: center; gap: 3px; background: var(--nav-btn); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); }
-    .zoom-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 22px; height: 22px; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: 0.15s; }
+    .zoom-controls { display: flex; align-items: center; gap: 3px; background: var(--nav-btn); padding: 4px 6px; border-radius: 8px; border: 1px solid var(--accent); flex-shrink: 0; }
+    .zoom-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 24px; height: 24px; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: 0.15s; }
     .zoom-btn:hover { background: var(--accent); color: var(--text); }
-    #zoom-level-indicator, #qp-zoom-level-indicator { font-size: 0.7rem; color: var(--accent); font-weight: 700; min-width: 36px; text-align: center; }
+    #zoom-level-indicator { font-size: 0.7rem; color: var(--accent); font-weight: 700; min-width: 36px; text-align: center; }
 
     .pdf-nav-bar { width: 100%; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
     .pdf-nav-bar::-webkit-scrollbar { height: 4px; }
@@ -147,22 +148,24 @@
 
   <!-- VIEWER WRAPPER -->
   <div class="viewer-wrap" id="viewer-wrap">
-    <!-- QUESTION PAPER TOGGLE BUTTON (ABOVE MARK SCHEME) -->
-    <button id="qp-toggle-btn" class="qp-toggle-btn" onclick="toggleQuestionPaper()">
-      Question Paper
-    </button>
+    <!-- UNIVERSAL TOOLBAR: QUESTION PAPER TOGGLE + SHARED ZOOM -->
+    <div class="universal-toolbar">
+      <button id="qp-toggle-btn" class="qp-toggle-btn" onclick="toggleQuestionPaper()">
+        📄 Question Paper
+      </button>
+      <div class="zoom-controls">
+        <button onclick="adjustZoom(-0.15)" class="zoom-btn" title="Zoom Out">-</button>
+        <span id="zoom-level-indicator">100%</span>
+        <button onclick="adjustZoom(0.15)" class="zoom-btn" title="Zoom In">+</button>
+        <button onclick="resetZoom()" class="zoom-btn" title="Reset Zoom">↺</button>
+      </div>
+    </div>
 
     <!-- SLIDE-DOWN, CLOSABLE QUESTION PAPER DRAWER -->
     <div id="qp-drawer">
       <div class="qp-box">
         <div class="qp-header">
           <span class="qp-title" id="qp-paper-id">Question Paper</span>
-          <div class="zoom-controls">
-            <button onclick="adjustQpZoom(-0.15)" class="zoom-btn" title="Zoom Out">-</button>
-            <span id="qp-zoom-level-indicator">100%</span>
-            <button onclick="adjustQpZoom(0.15)" class="zoom-btn" title="Zoom In">+</button>
-            <button onclick="resetQpZoom()" class="zoom-btn" title="Reset Zoom">↺</button>
-          </div>
           <button class="qp-close-btn" onclick="closeQuestionPaper()" title="Close Question Paper">✕</button>
         </div>
         <div id="qp-status">Loading Question Paper...</div>
@@ -174,16 +177,7 @@
     <!-- MARK SCHEME VIEWER -->
     <div id="info-bar">
         <span id="paper-id" style="color:var(--accent); font-weight:bold;"></span>
-        
-        <!-- ZOOM CONTROL UI -->
-        <div class="zoom-controls">
-          <button onclick="adjustZoom(-0.15)" class="zoom-btn" title="Zoom Out">-</button>
-          <span id="zoom-level-indicator">100%</span>
-          <button onclick="adjustZoom(0.15)" class="zoom-btn" title="Zoom In">+</button>
-          <button onclick="resetZoom()" class="zoom-btn" title="Reset Zoom">↺</button>
-        </div>
-
-        <span id="match-status" style="font-size:0.75rem; color:#94a3b8;"></span>
+        <span id="match-status" style="font-size:0.75rem; color:var(--text); opacity:0.75;"></span>
     </div>
     <div id="pdf-nav-bar" class="pdf-nav-bar"></div>
     <div id="pdf-sections-track" class="pdf-sections-track"></div>
@@ -220,7 +214,7 @@
   let scrollObserver = null;
   let qpScrollObserver = null;
 
-  // --- ZOOM CONTROL ENGINE ---
+  // --- UNIVERSAL ZOOM CONTROL ENGINE ---
   let currentZoomScale = 1.0;
 
   function adjustZoom(amount) {
@@ -238,39 +232,9 @@
     if (indicator) {
       indicator.innerText = `${Math.round(currentZoomScale * 100)}%`;
     }
-    let currentQpZoomScale = 1.0;
-
-  function adjustQpZoom(amount) {
-    currentQpZoomScale = Math.min(Math.max(0.8, currentQpZoomScale + amount), 2.5);
-    applyQpZoom();
-  }
-
-  function resetQpZoom() {
-    currentQpZoomScale = 1.0;
-    applyQpZoom();
-  }
-
-  function applyQpZoom() {
-    const indicator = document.getElementById('qp-zoom-level-indicator');
-    if (indicator) {
-      indicator.innerText = `${Math.round(currentQpZoomScale * 100)}%`;
-    }
-    document.querySelectorAll('#qp-sections-track .page-section canvas').forEach(pageCanvas => {
-      if (currentQpZoomScale === 1.0) {
-        pageCanvas.style.maxWidth = '100%';
-        pageCanvas.style.maxHeight = '100%';
-        pageCanvas.style.width = 'auto';
-        pageCanvas.style.height = 'auto';
-      } else {
-        pageCanvas.style.maxWidth = 'none';
-        pageCanvas.style.maxHeight = 'none';
-        pageCanvas.style.width = `${100 * currentQpZoomScale}%`;
-        pageCanvas.style.height = 'auto';
-      }
-    });
-  }
     
-    document.querySelectorAll('#pdf-sections-track .page-section canvas').forEach(pageCanvas => {
+    // Targets BOTH the Mark Scheme and Question Paper canvases at once
+    document.querySelectorAll('.page-section canvas').forEach(pageCanvas => {
       if (currentZoomScale === 1.0) {
         pageCanvas.style.maxWidth = '100%';
         pageCanvas.style.maxHeight = '100%';
@@ -293,6 +257,12 @@
   function hideError() {
     errorBanner.innerText = '';
     errorBanner.style.display = 'none';
+  }
+
+  function updateProg(pct, txt) {
+    prog.style.width = pct + '%';
+    const statusTxt = document.getElementById('status-txt');
+    if (statusTxt && txt) statusTxt.innerText = txt;
   }
 
   async function setupOCR() {
@@ -707,124 +677,84 @@
     }
   }
 
+  async function executeLazyRender(pageNum) {
+    if (!currentPdf) return;
+    try {
+      const section = document.getElementById(`page-sec-${pageNum}`);
+      if (!section || section.dataset.rendering === "true" || section.querySelector('canvas')) return;
+      section.dataset.rendering = "true";
+
+      const page = await currentPdf.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 1.8 });
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = viewport.width;
+      pageCanvas.height = viewport.height;
+
+      const loader = document.getElementById(`loader-txt-${pageNum}`);
+      if (loader) loader.remove();
+      section.appendChild(pageCanvas);
+
+      await page.render({ canvasContext: pageCanvas.getContext('2d'), viewport }).promise;
+      applyZoom();
+    } catch (e) {
+      console.error("MS render error:", e);
+    }
+  }
+
   async function executeQpLazyRender(pageNum) {
     if (!currentQpPdf) return;
     try {
       const section = document.getElementById(`qp-page-sec-${pageNum}`);
-      if (!section || section.dataset.rendering === "true") return;
+      if (!section || section.dataset.rendering === "true" || section.querySelector('canvas')) return;
       section.dataset.rendering = "true";
 
-      let pageCanvas = section.querySelector('canvas');
-      if (!pageCanvas) {
-        pageCanvas = document.createElement('canvas');
-        section.appendChild(pageCanvas);
-      } else {
-        section.dataset.rendering = "false";
-        return;
-      }
-
       const page = await currentQpPdf.getPage(pageNum);
-      const containerWidth = section.clientWidth > 0 ? section.clientWidth : (document.getElementById('viewer-wrap').clientWidth - 24 || 360);
-      const containerHeight = section.clientHeight > 0 ? section.clientHeight : Math.round(window.innerHeight * 0.55);
-      const unscaledViewport = page.getViewport({ scale: 1.0 });
-
-      const fitScale = Math.min(containerWidth / unscaledViewport.width, containerHeight / unscaledViewport.height);
-      const renderPixelRatio = (window.devicePixelRatio || 1) * 1.5;
-      const viewport = page.getViewport({ scale: fitScale * renderPixelRatio });
-
+      const viewport = page.getViewport({ scale: 1.8 });
+      const pageCanvas = document.createElement('canvas');
       pageCanvas.width = viewport.width;
       pageCanvas.height = viewport.height;
 
-      const ctx = pageCanvas.getContext('2d');
-      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+      const loader = document.getElementById(`qp-loader-txt-${pageNum}`);
+      if (loader) loader.remove();
+      section.appendChild(pageCanvas);
 
-      const placeholder = document.getElementById(`qp-loader-txt-${pageNum}`);
-      if (placeholder) placeholder.remove();
-      section.dataset.rendering = "false";
+      await page.render({ canvasContext: pageCanvas.getContext('2d'), viewport }).promise;
+      applyZoom();
     } catch (e) {
-      console.error(`QP render error on page ${pageNum}:`, e);
+      console.error("QP render error:", e);
     }
   }
 
-  function jumpToQpSection(pageNum) {
-    const section = document.getElementById(`qp-page-sec-${pageNum}`);
-    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function jumpToSection(pageNum) {
+    const sec = document.getElementById(`page-sec-${pageNum}`);
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    executeLazyRender(pageNum);
+    updateActiveNavHighlight(pageNum);
   }
 
-  function updateActiveQpNavHighlight(pageIndex) {
-    document.querySelectorAll('#qp-nav-bar .nav-jump-btn').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById(`qp-nav-btn-${pageIndex}`);
+  function jumpToQpSection(pageNum) {
+    const sec = document.getElementById(`qp-page-sec-${pageNum}`);
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    executeQpLazyRender(pageNum);
+    updateActiveQpNavHighlight(pageNum);
+  }
+
+  function updateActiveNavHighlight(pageNum) {
+    document.querySelectorAll('#pdf-nav-bar .nav-jump-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById(`nav-btn-${pageNum}`);
     if (activeBtn) {
       activeBtn.classList.add('active');
       activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
   }
 
-  // --- MARK SCHEME ASPECT FIT LAZY RENDER ENGINE ---
-  async function executeLazyRender(pageNum) {
-    if (!currentPdf) return;
-    try {
-      const section = document.getElementById(`page-sec-${pageNum}`);
-      if (!section || section.dataset.rendering === "true") return;
-      section.dataset.rendering = "true";
-
-      let pageCanvas = section.querySelector('canvas');
-      if (!pageCanvas) {
-        pageCanvas = document.createElement('canvas');
-        section.appendChild(pageCanvas);
-      } else {
-        section.dataset.rendering = "false";
-        return;
-      }
-
-      const page = await currentPdf.getPage(pageNum);
-      
-      const containerWidth = section.clientWidth > 0 ? section.clientWidth : (document.getElementById('viewer-wrap').clientWidth - 24 || 360);
-      const containerHeight = section.clientHeight > 0 ? section.clientHeight : Math.round(window.innerHeight * 0.7);
-      const unscaledViewport = page.getViewport({ scale: 1.0 });
-
-      const scaleX = containerWidth / unscaledViewport.width;
-      const scaleY = containerHeight / unscaledViewport.height;
-      const fitScale = Math.min(scaleX, scaleY);
-      
-      const renderPixelRatio = (window.devicePixelRatio || 1) * 1.5; 
-      const viewport = page.getViewport({ scale: fitScale * renderPixelRatio });
-
-      pageCanvas.width = viewport.width;
-      pageCanvas.height = viewport.height;
-      
-      applyZoom();
-
-      const ctx = pageCanvas.getContext('2d');
-      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-      
-      const placeholder = document.getElementById(`loader-txt-${pageNum}`);
-      if (placeholder) placeholder.remove();
-      section.dataset.rendering = "false";
-    } catch (e) {
-      console.error(`Dynamic viewport error on page ${pageNum}:`, e);
-    }
-  }
-
-  function jumpToSection(pageNum) {
-    const section = document.getElementById(`page-sec-${pageNum}`);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function updateActiveNavHighlight(pageIndex) {
-    document.querySelectorAll('#pdf-nav-bar .nav-jump-btn').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById(`nav-btn-${pageIndex}`);
-    if(activeBtn) {
+  function updateActiveQpNavHighlight(pageNum) {
+    document.querySelectorAll('#qp-nav-bar .nav-jump-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById(`qp-nav-btn-${pageNum}`);
+    if (activeBtn) {
       activeBtn.classList.add('active');
       activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
-  }
-
-  function updateProg(pct, msg) {
-    prog.style.width = pct + "%";
-    document.getElementById('status-txt').innerText = msg;
   }
 </script>
 </body>

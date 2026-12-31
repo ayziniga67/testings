@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #C7EF00; --card: #14110F; --accent: #AA4465; --text: #FCF7F8; --nav-btn: #14110F; } 
-    /* */
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
     body { background: var(--bg); color: var(--card); padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
     .container { width: 100%; max-width: 450px; }
@@ -18,64 +17,67 @@
     .header h1 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; letter-spacing: 2px; font-weight: 400; }
     .header h2 { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; letter-spacing: 2px; font-weight: 200; }
 
-    .settings-bar { width: 100%; background: var(--card); padding: 10px; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); }
+    .settings-bar { width: 100%; background: var(--card); padding: 10px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--accent); }
     .input-row { display: flex; justify-content: space-between; gap: 6px; width: 100%; }
     .input-group { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
     .settings-bar label { font-size: 0.65rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px; }
-    .input-example { font-size: 0.55rem; color: #64748b; font-weight: 400; margin-bottom: 2px; }
+    .input-example { font-size: 0.55rem; color: var(--text); opacity: 0.65; font-weight: 400; margin-bottom: 2px; }
     .settings-bar input { background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 6px 4px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.85rem; width: 100%; outline: none; }
+
     #media-box { width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border-radius: 12px; overflow: hidden; position: relative; border: 2px solid var(--accent); margin-bottom: 15px; }    
-    #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); opacity: 0.96; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 50; }    .progress-wrap { width: 70%; height: 6px; background: #334155; border-radius: 10px; margin-top: 15px; overflow: hidden; }
+    video, canvas { width: 100%; height: 100%; object-fit: cover; }
+    #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--card); opacity: 0.96; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 50; }
+    .progress-wrap { width: 70%; height: 6px; background: var(--nav-btn); border: 1px solid var(--accent); border-radius: 10px; margin-top: 15px; overflow: hidden; }
     #progress-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.3s; }
         
-    .btn-reset { background: var(--nav-btn); color: var(--text); font-size: 0.85rem; grid-column: span 2; }
+    .btn-reset { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); font-size: 0.85rem; grid-column: span 2; }
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
-    .btn { padding: 14px; border-radius: 10px; border: none; font-weight: 400; cursor: pointer; transition: 0.2s; text-decoration: none; text-align: center; display: inline-block; }
+    .btn { padding: 14px; border-radius: 10px; border: 1px solid var(--accent); font-weight: 400; cursor: pointer; transition: 0.2s; text-decoration: none; text-align: center; display: inline-block; }
     .btn-main { background: var(--nav-btn); color: var(--text); grid-column: span 2; font-size: 1rem; }
     .btn-sub { background: var(--nav-btn); color: var(--text); font-size: 0.6rem; }
-    .btn-fallback { background: var(--nav-btn); color:  var(--text); font-size: 0.85rem; font-weight: 700; display: none; margin-top: 10px; width: 100%; }
+    .btn-fallback { background: var(--nav-btn); color: var(--text); font-size: 0.85rem; font-weight: 700; display: none; margin-top: 10px; width: 100%; }
 
-    #log { font-size: 0.8rem; color: #94a3b8; text-align: center; margin-bottom: 5px; }
-    #error-banner { display: none; width: 100%; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; font-size: 0.75rem; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; text-align: center; font-weight: 600; }
-    #debug-read { display: none; font-size: 0.6rem; color: #475569; text-align: center; margin-bottom: 10px; font-family: monospace; overflow: hidden; height: 12px; }
+    #log { font-size: 0.8rem; color: var(--card); text-align: center; margin-bottom: 5px; font-weight: 600; }
+    #error-banner { display: none; width: 100%; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #ef4444; font-size: 0.75rem; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; text-align: center; font-weight: 600; }
+    #debug-read { display: none; font-size: 0.6rem; color: var(--card); text-align: center; margin-bottom: 10px; font-family: monospace; overflow: hidden; height: 12px; }
     
     /* QUESTION PAPER TOGGLE BUTTON & SLIDE-DOWN DRAWER */
     .qp-toggle-btn { width: 100%; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
-    .qp-toggle-btn:hover { background: var(--accent); color: var(--bg); }
+    .qp-toggle-btn:hover { background: var(--accent); color: var(--text); }
     .qp-toggle-btn.open { background: var(--card); color: var(--accent); border-color: var(--accent); }
     #qp-drawer { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease, margin-bottom 0.3s ease; margin-bottom: 0; }
     #qp-drawer.open { max-height: 750px; opacity: 1; margin-bottom: 14px; }
-    .qp-box { background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 10px; }
-    .qp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 2px; }
+    .qp-box { background: var(--card); border: 1px solid var(--accent); border-radius: 10px; padding: 10px; }
+    .qp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 2px; gap: 6px; }
     .qp-title { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
     .qp-close-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 24px; height: 24px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
     .qp-close-btn:hover { background: #ef4444; color: white; border-color: #ef4444; }
     #qp-status { font-size: 0.72rem; color: var(--accent); margin-bottom: 6px; text-align: center; }
 
-    .viewer-wrap { display: none; width: 100%; margin-top: 10px; background: var(--card); border-radius: 12px; border: 1px solid rvar(--accent); padding: 12px; }
+    .viewer-wrap { display: none; width: 100%; margin-top: 10px; background: var(--card); border-radius: 12px; border: 1px solid var(--accent); padding: 12px; }
     #info-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 10px; padding: 0 4px; gap: 8px; }
     
     /* ZOOM CONTROL STYLING */
     .zoom-controls { display: flex; align-items: center; gap: 3px; background: var(--nav-btn); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--accent); }
     .zoom-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 22px; height: 22px; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: 0.15s; }
-    .zoom-btn:hover { background: var(--accent); color: var(--bg); }
-    #zoom-level-indicator { font-size: 0.7rem; color: var(--accent); font-weight: 700; min-width: 36px; text-align: center; }
+    .zoom-btn:hover { background: var(--accent); color: var(--text); }
+    #zoom-level-indicator, #qp-zoom-level-indicator { font-size: 0.7rem; color: var(--accent); font-weight: 700; min-width: 36px; text-align: center; }
 
     .pdf-nav-bar { width: 100%; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
     .pdf-nav-bar::-webkit-scrollbar { height: 4px; }
     .pdf-nav-bar::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
     .nav-jump-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
     .nav-jump-btn:hover { background: var(--card); color: var(--accent); }
-    .nav-jump-btn.active { background: var(--accent); color: var(--bg); }
+    .nav-jump-btn.active { background: var(--accent); color: var(--text); }
 
     /* VIEWPORT-CONTAINED TRACK & SECTIONS */
-    .pdf-sections-track { width: 100%; height: 70vh; max-height: 600px; min-height: 380px; display: flex; flex-direction: column; gap: 10px; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; border-radius: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); padding: 4px; }
+    .pdf-sections-track { width: 100%; height: 70vh; max-height: 600px; min-height: 380px; display: flex; flex-direction: column; gap: 10px; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; border-radius: 8px; background: var(--card); border: 1px solid var(--accent); padding: 4px; }
     #qp-sections-track { height: 55vh; max-height: 460px; min-height: 300px; }
-    .page-section { width: 100%; height: 100%; min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; background:var(--card); overflow: auto; }
+    .page-section { width: 100%; height: 100%; min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; background: var(--card); overflow: auto; }
     .page-badge { position: absolute; top: 12px; left: 12px; background: var(--card); color: var(--accent); font-size: 0.65rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; z-index: 10; border: 1px solid var(--accent); pointer-events: none; }
     
     /* DEFAULT FIT: CONTAIN ENTIRE PAGE WITHOUT AUTO-ZOOM */
-    .page-section canvas { display: block; background: (--nav-btn; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; image-rendering: -webkit-optimize-contrast; transition: transform 0.15s ease-out; }
+    .page-section canvas { display: block; background: white; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; image-rendering: -webkit-optimize-contrast; transition: transform 0.15s ease-out; }
     .loading-placeholder { font-size: 0.8rem; color: var(--accent); font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
   </style>
@@ -147,7 +149,7 @@
   <div class="viewer-wrap" id="viewer-wrap">
     <!-- QUESTION PAPER TOGGLE BUTTON (ABOVE MARK SCHEME) -->
     <button id="qp-toggle-btn" class="qp-toggle-btn" onclick="toggleQuestionPaper()">
-      📄 Question Paper
+      Question Paper
     </button>
 
     <!-- SLIDE-DOWN, CLOSABLE QUESTION PAPER DRAWER -->
@@ -155,6 +157,12 @@
       <div class="qp-box">
         <div class="qp-header">
           <span class="qp-title" id="qp-paper-id">Question Paper</span>
+          <div class="zoom-controls">
+            <button onclick="adjustQpZoom(-0.15)" class="zoom-btn" title="Zoom Out">-</button>
+            <span id="qp-zoom-level-indicator">100%</span>
+            <button onclick="adjustQpZoom(0.15)" class="zoom-btn" title="Zoom In">+</button>
+            <button onclick="resetQpZoom()" class="zoom-btn" title="Reset Zoom">↺</button>
+          </div>
           <button class="qp-close-btn" onclick="closeQuestionPaper()" title="Close Question Paper">✕</button>
         </div>
         <div id="qp-status">Loading Question Paper...</div>
@@ -230,6 +238,37 @@
     if (indicator) {
       indicator.innerText = `${Math.round(currentZoomScale * 100)}%`;
     }
+    let currentQpZoomScale = 1.0;
+
+  function adjustQpZoom(amount) {
+    currentQpZoomScale = Math.min(Math.max(0.8, currentQpZoomScale + amount), 2.5);
+    applyQpZoom();
+  }
+
+  function resetQpZoom() {
+    currentQpZoomScale = 1.0;
+    applyQpZoom();
+  }
+
+  function applyQpZoom() {
+    const indicator = document.getElementById('qp-zoom-level-indicator');
+    if (indicator) {
+      indicator.innerText = `${Math.round(currentQpZoomScale * 100)}%`;
+    }
+    document.querySelectorAll('#qp-sections-track .page-section canvas').forEach(pageCanvas => {
+      if (currentQpZoomScale === 1.0) {
+        pageCanvas.style.maxWidth = '100%';
+        pageCanvas.style.maxHeight = '100%';
+        pageCanvas.style.width = 'auto';
+        pageCanvas.style.height = 'auto';
+      } else {
+        pageCanvas.style.maxWidth = 'none';
+        pageCanvas.style.maxHeight = 'none';
+        pageCanvas.style.width = `${100 * currentQpZoomScale}%`;
+        pageCanvas.style.height = 'auto';
+      }
+    });
+  }
     
     document.querySelectorAll('#pdf-sections-track .page-section canvas').forEach(pageCanvas => {
       if (currentZoomScale === 1.0) {

@@ -8,14 +8,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: 'Satoshi';
+      src: url('./CHORUS-BLACK.otf') format('otf');
+      font-weight: 400;
+    }
     :root { --bg: #7F9172; --card: #141414; --accent: #AA4465; --text: #FCF7F8; --nav-btn: #141414; } 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
     body { background: var(--bg); color: var(--card); padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
     .container { width: 100%; max-width: 450px; }
     
     .header { text-align: center; margin-bottom: 20px; }
-    .header h1 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; letter-spacing: 2px; font-weight: 400; }
-    .header h2 { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; letter-spacing: 2px; font-weight: 200; }
+    .header h1 { font-family: 'CHORUS-BLACK', sans-serif; font-size: 1.4rem; letter-spacing: 2px; font-weight: 400; }
+    .header h2 { font-family: 'CHORUS-BLACK', sans-serif; font-size: 0.8rem; letter-spacing: 2px; font-weight: 200; }
 
     .settings-bar { width: 100%; background: var(--card); padding: 10px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--accent); }
     .input-row { display: flex; justify-content: space-between; gap: 6px; width: 100%; }

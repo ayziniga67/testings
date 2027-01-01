@@ -32,6 +32,32 @@
     .settings-bar select { background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 6px 4px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.85rem; width: 100%; outline: none; }
     .settings-bar select { font-size: 0.72rem; cursor: pointer; }
 
+    .params-trigger-wrap { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .params-btn { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 5px 10px; border-radius: 7px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; transition: 0.15s; }
+    .params-btn:hover { background: var(--accent); color: var(--text); }
+
+    /* INPUT PARAMETERS MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 440px; max-height: 86vh; background: var(--card); color: var(--text); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .modal-title { font-size: 0.95rem; font-weight: 700; color: var(--accent); letter-spacing: 0.6px; text-transform: uppercase; }
+    .modal-close { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 28px; height: 28px; border-radius: 7px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .modal-close:hover { background: #ef4444; border-color: #ef4444; color: #fff; }
+    .modal-body { overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; }
+    .modal-section { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(170, 68, 101, 0.45); border-radius: 10px; padding: 10px; }
+    .modal-section h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px; }
+    .modal-note { font-size: 0.78rem; line-height: 1.45; color: var(--text); opacity: 0.92; }
+    .modal-note strong { color: var(--text); }
+
+    .rules-table, .subjects-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .rules-table th, .rules-table td,
+    .subjects-table th, .subjects-table td { border-bottom: 1px solid rgba(252, 247, 248, 0.12); padding: 6px 6px; text-align: left; vertical-align: top; }
+    .rules-table th, .subjects-table th { color: var(--accent); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    .subjects-search { width: 100%; background: var(--nav-btn); border: 1px solid var(--accent); color: var(--text); border-radius: 7px; padding: 6px 9px; font-size: 0.78rem; outline: none; margin-bottom: 8px; }
+    .subjects-scroll { max-height: 220px; overflow-y: auto; }
+    .code-pill { font-family: monospace; font-weight: 700; color: var(--accent); }
+
     #media-box { width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border-radius: 12px; overflow: hidden; position: relative; border: 2px solid var(--accent); margin-bottom: 15px; }    
     video, canvas { width: 100%; height: 100%; object-fit: cover; }
     #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--card); opacity: 0.96; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 50; }
@@ -138,6 +164,9 @@
           <input type="text" id="q-input" value="1" maxlength="2">
         </div>
       </div>
+      <div class="params-trigger-wrap">
+        <button type="button" class="params-btn" onclick="openInputParamsModal()">Input Parameters</button>
+      </div>
     </div>
 
     <div id="media-box">
@@ -208,6 +237,81 @@
 
 </div>
 
+<!-- INPUT PARAMETERS MODAL -->
+<div id="params-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="params-modal-title" onclick="handleModalBackdropClick(event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="params-modal-title" class="modal-title">Input Parameters</h2>
+      <button type="button" class="modal-close" onclick="closeInputParamsModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h3>Year Coverage</h3>
+        <p class="modal-note">
+          Standard scanning &amp; viewer rendering covers <strong>2010 and newer</strong> (e.g., <code>10</code>–<code>27</code>).
+          For papers <strong>before 2010</strong>, use the <strong>PapaCambridge</strong> fallback link when direct fetch is unavailable.
+        </p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Allowed Input Data Types</h3>
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Format / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Subject</strong></td>
+              <td>Text (digits)</td>
+              <td>4-digit syllabus code (e.g. <code>9709</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Year</strong></td>
+              <td>Text (digits)</td>
+              <td>2-digit year <code>YY</code> (e.g. <code>25</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Series</strong></td>
+              <td>Dropdown</td>
+              <td><code>s</code> (May/Jun), <code>w</code> (Oct/Nov), <code>m</code> (Feb/Mar)</td>
+            </tr>
+            <tr>
+              <td><strong>Paper</strong></td>
+              <td>Text (digits)</td>
+              <td>1–2 digit paper/variant (e.g. <code>12</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Target Q</strong></td>
+              <td>Text (digits)</td>
+              <td>1–2 digit question number (e.g. <code>5</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <h3>Supported Subjects (<span id="subject-count">0</span>)</h3>
+        <input type="text" id="subject-search" class="subjects-search" placeholder="Filter by code or subject name..." oninput="renderSubjectsTable()">
+        <div class="subjects-scroll">
+          <table class="subjects-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Subject</th>
+              </tr>
+            </thead>
+            <tbody id="subjects-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
   
@@ -222,6 +326,58 @@
     "7707": "accounting", "4024": "mathematics-d", "5054": "physics", "5070": "chemistry",
     "5090": "biology", "2210": "computer-science", "2281": "economics", "7115": "business-studies"
   };
+
+  function formatSubjectLabel(slug) {
+    return slug
+      .split('-')
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ');
+  }
+
+  function renderSubjectsTable() {
+    const tbody = document.getElementById('subjects-table-body');
+    const countEl = document.getElementById('subject-count');
+    const query = (document.getElementById('subject-search')?.value || '').trim().toLowerCase();
+
+    const entries = Object.entries(subjectNames).sort((a, b) => a[0].localeCompare(b[0]));
+    if (countEl) countEl.innerText = entries.length;
+
+    const filtered = entries.filter(([code, slug]) =>
+      code.toLowerCase().includes(query) ||
+      slug.toLowerCase().includes(query) ||
+      formatSubjectLabel(slug).toLowerCase().includes(query)
+    );
+
+    tbody.innerHTML = filtered.length
+      ? filtered.map(([code, slug]) =>
+          `<tr><td class="code-pill">${code}</td><td>${formatSubjectLabel(slug)}</td></tr>`
+        ).join('')
+      : `<tr><td colspan="2" style="opacity:0.7;">No matching subjects.</td></tr>`;
+  }
+
+  function openInputParamsModal() {
+    renderSubjectsTable();
+    const modal = document.getElementById('params-modal');
+    modal.classList.add('open');
+    const search = document.getElementById('subject-search');
+    if (search) {
+      search.value = '';
+      renderSubjectsTable();
+      search.focus();
+    }
+  }
+
+  function closeInputParamsModal() {
+    document.getElementById('params-modal')?.classList.remove('open');
+  }
+
+  function handleModalBackdropClick(e) {
+    if (e.target.id === 'params-modal') closeInputParamsModal();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeInputParamsModal();
+  });
   
   const video = document.getElementById('video');
   const canvas = document.getElementById('canvas');

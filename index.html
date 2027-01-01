@@ -249,6 +249,22 @@
     </div>
     <div class="modal-body">
       <div class="modal-section">
+        <h4>Supported Subjects (<span id="subject-count">0</span>) — Click Code to Use</h4>
+        <input type="text" id="subject-search" class="subjects-search" placeholder="Filter by code, subject, or level..." oninput="renderSubjectsTable()">
+        <div class="subjects-scroll">
+          <table class="subjects-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Subject</th>
+                <th>Level</th>
+              </tr>
+            </thead>
+            <tbody id="subjects-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-section">
         <h3>Year Coverage</h3>
         <p class="modal-note">
           Standard scanning &amp; viewer rendering covers <strong>2010 and newer</strong> (e.g., <code>10</code>–<code>27</code>).
@@ -294,23 +310,6 @@
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="modal-section">
-        <h3>Supported Subjects (<span id="subject-count">0</span>) — Click Code to Use</h3>
-        <input type="text" id="subject-search" class="subjects-search" placeholder="Filter by code, subject, or level..." oninput="renderSubjectsTable()">
-        <div class="subjects-scroll">
-          <table class="subjects-table">
-            <thead>
-              <tr>
-                <th>Code</th>
-                <th>Subject</th>
-                <th>Level</th>
-              </tr>
-            </thead>
-            <tbody id="subjects-table-body"></tbody>
-          </table>
-        </div>
       </div>
     </div>
   </div>

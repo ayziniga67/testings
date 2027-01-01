@@ -116,7 +116,7 @@
     /* VIEWPORT-CONTAINED TRACK & SECTIONS */
     .pdf-sections-track { width: 100%; height: 70vh; max-height: 600px; min-height: 380px; display: flex; flex-direction: column; gap: 10px; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; border-radius: 8px; background: var(--card); border: 1px solid var(--accent); padding: 4px; }
     #qp-sections-track { height: 55vh; max-height: 460px; min-height: 300px; }
-    .page-section { width: 100%; height: 100%; min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; background: var(--card); overflow: auto; }
+    .page-section {width: 100%;height: 100%;min-height: 100%;scroll-snap-align: start;scroll-snap-stop: always;flex-shrink: 0;position: relative;display: flex;align-items: flex-start;justify-content: flex-start;background: var(--card);overflow: auto;}
     .page-badge { position: absolute; top: 12px; left: 12px; background: var(--card); color: var(--accent); font-size: 0.65rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; z-index: 10; border: 1px solid var(--accent); pointer-events: none; }
     
     /* DEFAULT FIT: CONTAIN ENTIRE PAGE WITHOUT AUTO-ZOOM */
@@ -429,26 +429,27 @@
   }
 
   function applyZoom() {
-    const indicator = document.getElementById('zoom-level-indicator');
-    if (indicator) {
-      indicator.innerText = `${Math.round(currentZoomScale * 100)}%`;
-    }
-    
-    // Targets BOTH the Mark Scheme and Question Paper canvases at once
-    document.querySelectorAll('.page-section canvas').forEach(pageCanvas => {
-      if (currentZoomScale === 1.0) {
-        pageCanvas.style.maxWidth = '100%';
-        pageCanvas.style.maxHeight = '100%';
-        pageCanvas.style.width = 'auto';
-        pageCanvas.style.height = 'auto';
-      } else {
-        pageCanvas.style.maxWidth = 'none';
-        pageCanvas.style.maxHeight = 'none';
-        pageCanvas.style.width = `${100 * currentZoomScale}%`;
-        pageCanvas.style.height = 'auto';
-      }
-    });
+  const indicator = document.getElementById('zoom-level-indicator');
+  if (indicator) {
+    indicator.innerText = `${Math.round(currentZoomScale * 100)}%`;
   }
+
+  document.querySelectorAll('.page-section canvas').forEach(pageCanvas => {
+    if (currentZoomScale === 1.0) {
+      pageCanvas.style.maxWidth = '100%';
+      pageCanvas.style.maxHeight = '100%';
+      pageCanvas.style.width = 'auto';
+      pageCanvas.style.height = 'auto';
+      pageCanvas.style.margin = 'auto';
+    } else {
+      pageCanvas.style.maxWidth = 'none';
+      pageCanvas.style.maxHeight = 'none';
+      pageCanvas.style.width = `${100 * currentZoomScale}%`;
+      pageCanvas.style.height = 'auto';
+      pageCanvas.style.margin = '0 auto 0 0';
+    }
+  });
+}
 
   function showError(msg) {
     errorBanner.innerText = msg;

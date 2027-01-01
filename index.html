@@ -32,7 +32,9 @@
     .settings-bar input,
     .settings-bar select { background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 6px 4px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.85rem; width: 100%; outline: none; }
     .settings-bar select { font-size: 0.72rem; cursor: pointer; }
-    
+    #params-modal { overscroll-behavior: contain;}
+    #params-modal .modal-body,
+    #params-modal .subjects-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;}
     #params-modal-title {font-family: 'blocky', display;}
     .params-trigger-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 12px; }
     .params-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.4px; cursor: pointer; transition: background 0.15s, color 0.15s, transform 0.1s; white-space: nowrap; }
@@ -379,21 +381,24 @@
   }
 
   function openInputParamsModal() {
+  renderSubjectsTable();
+  const modal = document.getElementById('params-modal');
+  modal.classList.add('open');
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  const search = document.getElementById('subject-search');
+  if (search) {
+    search.value = '';
     renderSubjectsTable();
-    const modal = document.getElementById('params-modal');
-    modal.classList.add('open');
-    const search = document.getElementById('subject-search');
-    if (search) {
-      search.value = '';
-      renderSubjectsTable();
-      search.focus();
-    }
+    search.focus();
   }
+}
 
-  function closeInputParamsModal() {
-    document.getElementById('params-modal')?.classList.remove('open');
-  }
-
+function closeInputParamsModal() {
+  document.getElementById('params-modal')?.classList.remove('open');
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+}
   function handleModalBackdropClick(e) {
     if (e.target.id === 'params-modal') closeInputParamsModal();
   }

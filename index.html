@@ -140,105 +140,104 @@
     <div id="scanner-view">
       <div class="settings-bar">
         <div class="input-row">
-        <div class="input-group">
-          <label for="sub-input">Subject</label>
-          <span class="input-example">e.g. 9709</span>
-          <input type="text" id="sub-input" value="9709" maxlength="4">
-        </div>
-        <div class="input-group">
-          <label for="yr-input">Year</label>
-          <span class="input-example">e.g. 25</span>
-          <input type="text" id="yr-input" value="25" maxlength="2">
-        </div>
-        <div class="input-group series-group">
-          <label for="seas-input">Series</label>
-          <span class="input-example">s / w / m</span>
-          <select id="seas-input">
-            <option value="s" selected>s · May/Jun</option>
-            <option value="w">w · Oct/Nov</option>
-            <option value="m">m · Feb/Mar</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label for="pap-input">Paper</label>
-          <span class="input-example">e.g. 12</span>
-          <input type="text" id="pap-input" value="12" maxlength="2">
-        </div>
-        <div class="input-group">
-          <label for="q-input">Target Q</label>
-          <span class="input-example">e.g. 5</span>
-          <input type="text" id="q-input" value="1" maxlength="2">
-        </div>
-      </div>
-    </div>
-
-    <div id="media-box">
-      <video id="video" autoplay playsinline muted style="display:none;"></video>
-      <canvas id="canvas" style="display:none;"></canvas>
-      <div id="overlay">
-        <div id="status-txt" style="font-weight:700; color:var(--accent);">INITIALIZING...</div>
-        <div class="progress-wrap"><div id="progress-fill"></div></div>
-      </div>
-    </div>
-
-    <div id="log">Ready to Scan Paper</div>
-    <div id="debug-read"></div>
-
-    <div class="btn-grid">
-      <button class="btn btn-main" onclick="doCapture()">CAPTURE & ANALYZE</button>
-      <button class="btn btn-sub" onclick="runNativeRenderPipeline()">FETCH FROM TEXT BOX</button>
-      <label class="btn btn-sub" style="text-align:center; cursor:pointer;">UPLOAD<input type="file" hidden accept="image/*" onchange="doUpload(event)"></label>
-      <button class="btn btn-sub btn-reset" onclick="resetCameraSystem()">START/RESET CAMERA</button>
-    </div>
-  </div>
-
-  <div id="error-banner"></div>
-  <a id="papacambridge-fallback" class="btn btn-fallback" target="_blank" rel="noopener noreferrer" href="#">OPEN MARKING SCHEME PDF</a>
-
-  <!-- VIEWER WRAPPER -->
-  <div class="viewer-wrap" id="viewer-wrap">
-    <!-- UNIVERSAL TOOLBAR: QUESTION PAPER TOGGLE + SHARED ZOOM -->
-    <div class="universal-toolbar">
-      <button id="qp-toggle-btn" class="qp-toggle-btn" onclick="toggleQuestionPaper()">
-        📄 Question Paper
-      </button>
-      <div class="zoom-controls">
-        <button onclick="adjustZoom(-0.15)" class="zoom-btn" title="Zoom Out">-</button>
-        <span id="zoom-level-indicator">100%</span>
-        <button onclick="adjustZoom(0.15)" class="zoom-btn" title="Zoom In">+</button>
-        <button onclick="resetZoom()" class="zoom-btn" title="Reset Zoom">↺</button>
-      </div>
-    </div>
-
-    <!-- SLIDE-DOWN, CLOSABLE QUESTION PAPER DRAWER -->
-    <div id="qp-drawer">
-      <div class="qp-box">
-        <div class="qp-header">
-          <span class="qp-title" id="qp-paper-id">Question Paper</span>
-          <div class="qp-actions">
-            <a id="qp-open-link" class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="#">View Full &amp; Download</a>
-            <button class="qp-close-btn" onclick="closeQuestionPaper()" title="Close Question Paper">✕</button>
+          <div class="input-group">
+            <label for="sub-input">Subject</label>
+            <span class="input-example">e.g. 9709</span>
+            <input type="text" id="sub-input" value="9709" maxlength="4">
+          </div>
+          <div class="input-group">
+            <label for="yr-input">Year</label>
+            <span class="input-example">e.g. 25</span>
+            <input type="text" id="yr-input" value="25" maxlength="2">
+          </div>
+          <div class="input-group series-group">
+            <label for="seas-input">Series</label>
+            <span class="input-example">s / w / m</span>
+            <select id="seas-input">
+              <option value="s" selected>s · May/Jun</option>
+              <option value="w">w · Oct/Nov</option>
+              <option value="m">m · Feb/Mar</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="pap-input">Paper</label>
+            <span class="input-example">e.g. 12</span>
+            <input type="text" id="pap-input" value="12" maxlength="2">
+          </div>
+          <div class="input-group">
+            <label for="q-input">Target Q</label>
+            <span class="input-example">e.g. 5</span>
+            <input type="text" id="q-input" value="1" maxlength="2">
           </div>
         </div>
-        <div id="qp-status">Loading Question Paper...</div>
-        <div id="qp-nav-bar" class="pdf-nav-bar"></div>
-        <div id="qp-sections-track" class="pdf-sections-track"></div>
+      </div>
+
+      <div id="media-box">
+        <video id="video" autoplay playsinline muted style="display:none;"></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <div id="overlay">
+          <div id="status-txt" style="font-weight:700; color:var(--accent);">INITIALIZING...</div>
+          <div class="progress-wrap"><div id="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="log">Ready to Scan Paper</div>
+      <div id="debug-read"></div>
+
+      <div class="btn-grid">
+        <button class="btn btn-main" onclick="doCapture()">CAPTURE & ANALYZE</button>
+        <button class="btn btn-sub" onclick="runNativeRenderPipeline()">FETCH FROM TEXT BOX</button>
+        <label class="btn btn-sub" style="text-align:center; cursor:pointer;">UPLOAD<input type="file" hidden accept="image/*" onchange="doUpload(event)"></label>
+        <button class="btn btn-sub btn-reset" onclick="resetCameraSystem()">START/RESET CAMERA</button>
       </div>
     </div>
 
-    <!-- MARK SCHEME VIEWER -->
-    <div id="info-bar">
-        <span id="paper-id" style="color:var(--accent); font-weight:bold;"></span>
-        <div class="ms-meta">
-          <span id="match-status" style="font-size:0.75rem; color:var(--text); opacity:0.75;"></span>
-          <a id="ms-open-link" class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="#">View Full &amp; Download</a>
-        </div>
-    </div>
-    <div id="pdf-nav-bar" class="pdf-nav-bar"></div>
-    <div id="pdf-sections-track" class="pdf-sections-track"></div>
-  </div>
+    <div id="error-banner"></div>
+    <a id="papacambridge-fallback" class="btn btn-fallback" target="_blank" rel="noopener noreferrer" href="#">OPEN MARKING SCHEME PDF</a>
 
-</div>
+    <!-- VIEWER WRAPPER -->
+    <div class="viewer-wrap" id="viewer-wrap">
+      <!-- UNIVERSAL TOOLBAR: QUESTION PAPER TOGGLE + SHARED ZOOM -->
+      <div class="universal-toolbar">
+        <button id="qp-toggle-btn" class="qp-toggle-btn" onclick="toggleQuestionPaper()">
+          📄 Question Paper
+        </button>
+        <div class="zoom-controls">
+          <button onclick="adjustZoom(-0.15)" class="zoom-btn" title="Zoom Out">-</button>
+          <span id="zoom-level-indicator">100%</span>
+          <button onclick="adjustZoom(0.15)" class="zoom-btn" title="Zoom In">+</button>
+          <button onclick="resetZoom()" class="zoom-btn" title="Reset Zoom">↺</button>
+        </div>
+      </div>
+
+      <!-- SLIDE-DOWN, CLOSABLE QUESTION PAPER DRAWER -->
+      <div id="qp-drawer">
+        <div class="qp-box">
+          <div class="qp-header">
+            <span class="qp-title" id="qp-paper-id">Question Paper</span>
+            <div class="qp-actions">
+              <a id="qp-open-link" class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="#">View Full &amp; Download</a>
+              <button class="qp-close-btn" onclick="closeQuestionPaper()" title="Close Question Paper">✕</button>
+            </div>
+          </div>
+          <div id="qp-status">Loading Question Paper...</div>
+          <div id="qp-nav-bar" class="pdf-nav-bar"></div>
+          <div id="qp-sections-track" class="pdf-sections-track"></div>
+        </div>
+      </div>
+
+      <!-- MARK SCHEME VIEWER -->
+      <div id="info-bar">
+          <span id="paper-id" style="color:var(--accent); font-weight:bold;"></span>
+          <div class="ms-meta">
+            <span id="match-status" style="font-size:0.75rem; color:var(--text); opacity:0.75;"></span>
+            <a id="ms-open-link" class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="#">View Full &amp; Download</a>
+          </div>
+      </div>
+      <div id="pdf-nav-bar" class="pdf-nav-bar"></div>
+      <div id="pdf-sections-track" class="pdf-sections-track"></div>
+    </div>
+  </div>
 
 <!-- INPUT PARAMETERS MODAL -->
 <div id="params-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="params-modal-title" onclick="handleModalBackdropClick(event)">

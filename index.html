@@ -32,10 +32,11 @@
     .settings-bar select { background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 6px 4px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.85rem; width: 100%; outline: none; }
     .settings-bar select { font-size: 0.72rem; cursor: pointer; }
 
-    .params-trigger-wrap { width: 100%; margin-bottom: 8px; }
-    .params-btn { display: block; width: 100%; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 5px 10px; border-radius: 7px; font-size: 0.68rem; font-weight: 700; line-height: 1.2; text-transform: uppercase; text-align: center; cursor: pointer; transition: background 0.15s, color 0.15s; white-space: nowrap; overflow: hidden; }
+    .params-trigger-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 12px; }
+    .params-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.4px; cursor: pointer; transition: background 0.15s, color 0.15s, transform 0.1s; white-space: nowrap; }
     .params-btn:hover { background: var(--accent); color: var(--text); }
-
+    .params-btn:active { transform: scale(0.97); }
+    
     /* INPUT PARAMETERS MODAL */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
@@ -130,15 +131,15 @@
     <h2>idk</h2>
   </div>
   
-<div class="container">
+  <div class="container">
+    <div class="params-trigger-wrap">
+      <button type="button" id="params-btn" class="params-btn" onclick="openInputParamsModal()">Input Guide (ⓘ)</button>
+    </div>
 
-  <!-- CAMERA SCANNER VIEW -->
-  <div id="scanner-view">
-    <div class="settings-bar">
-      <div class="params-trigger-wrap">
-        <button type="button" id="params-btn" class="params-btn" onclick="openInputParamsModal()">Input Parameters</button>
-      </div>
-      <div class="input-row">
+    <!-- CAMERA SCANNER VIEW -->
+    <div id="scanner-view">
+      <div class="settings-bar">
+        <div class="input-row">
         <div class="input-group">
           <label for="sub-input">Subject</label>
           <span class="input-example">e.g. 9709</span>
@@ -329,43 +330,6 @@
     "7707": "accounting", "4024": "mathematics-d", "5054": "physics", "5070": "chemistry",
     "5090": "biology", "2210": "computer-science", "2281": "economics", "7115": "business-studies"
   };
-
-  function fitParamsButtonSpacing() {
-    const btn = document.getElementById('params-btn');
-    if (!btn) return;
-
-    const cs = getComputedStyle(btn);
-    const horizontalPadding = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
-      parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-    const availableWidth = btn.clientWidth - horizontalPadding;
-    const text = (btn.textContent || '').trim();
-    const gaps = Math.max(text.length - 1, 1);
-
-    const measurer = document.createElement('span');
-    measurer.textContent = text;
-    measurer.style.position = 'fixed';
-    measurer.style.visibility = 'hidden';
-    measurer.style.pointerEvents = 'none';
-    measurer.style.whiteSpace = 'nowrap';
-    measurer.style.fontFamily = cs.fontFamily;
-    measurer.style.fontSize = cs.fontSize;
-    measurer.style.fontWeight = cs.fontWeight;
-    measurer.style.textTransform = cs.textTransform;
-    measurer.style.letterSpacing = '0px';
-    document.body.appendChild(measurer);
-
-    const naturalWidth = measurer.getBoundingClientRect().width;
-    document.body.removeChild(measurer);
-
-    const spacing = Math.max(0.5, (availableWidth - naturalWidth) / gaps);
-    btn.style.letterSpacing = `${spacing.toFixed(2)}px`;
-  }
-
-  window.addEventListener('DOMContentLoaded', fitParamsButtonSpacing);
-  window.addEventListener('resize', fitParamsButtonSpacing);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitParamsButtonSpacing);
-  }
 
   function getSubjectLevel(code) {
     if (code.startsWith('0') || code === '0985') return 'IGCSE';

@@ -24,10 +24,13 @@
 
     .settings-bar { width: 100%; background: var(--bg); padding: 10px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--accent); }
     .input-row { display: flex; justify-content: space-between; gap: 6px; width: 100%; }
-    .input-group { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+    .input-group { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; min-width: 0; }
+    .input-group.series-group { flex: 1.35; }
     .settings-bar label { font-size: 0.65rem; font-weight: 700; color: var(--card); text-transform: uppercase; letter-spacing: 0.5px; }
-    .input-example { font-size: 0.55rem; color: var(--text); opacity: 0.65; font-weight: 400; margin-bottom: 2px; }
-    .settings-bar input { background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 6px 4px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.85rem; width: 100%; outline: none; }
+    .input-example { font-size: 0.55rem; color: var(--text); opacity: 0.65; font-weight: 400; margin-bottom: 2px; white-space: nowrap; }
+    .settings-bar input,
+    .settings-bar select { background: var(--card); border: 1px solid var(--accent); color: var(--text); padding: 6px 4px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.85rem; width: 100%; outline: none; }
+    .settings-bar select { font-size: 0.72rem; cursor: pointer; }
 
     #media-box { width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border-radius: 12px; overflow: hidden; position: relative; border: 2px solid var(--accent); margin-bottom: 15px; }    
     video, canvas { width: 100%; height: 100%; object-fit: cover; }
@@ -106,27 +109,31 @@
     <div class="settings-bar">
       <div class="input-row">
         <div class="input-group">
-          <label>Subject</label>
+          <label for="sub-input">Subject</label>
           <span class="input-example">e.g. 9709</span>
           <input type="text" id="sub-input" value="9709" maxlength="4">
         </div>
         <div class="input-group">
-          <label>Year</label>
+          <label for="yr-input">Year</label>
           <span class="input-example">e.g. 25</span>
           <input type="text" id="yr-input" value="25" maxlength="2">
         </div>
-        <div class="input-group">
-          <label>Series</label>
-          <span class="input-example">e.g. s</span>
-          <input type="text" id="seas-input" value="s" maxlength="1">
+        <div class="input-group series-group">
+          <label for="seas-input">Series</label>
+          <span class="input-example">s / w / m</span>
+          <select id="seas-input">
+            <option value="s" selected>s · May/Jun</option>
+            <option value="w">w · Oct/Nov</option>
+            <option value="m">m · Feb/Mar</option>
+          </select>
         </div>
         <div class="input-group">
-          <label>Paper</label>
+          <label for="pap-input">Paper</label>
           <span class="input-example">e.g. 12</span>
           <input type="text" id="pap-input" value="12" maxlength="2">
         </div>
         <div class="input-group">
-          <label>Target Q</label>
+          <label for="q-input">Target Q</label>
           <span class="input-example">e.g. 5</span>
           <input type="text" id="q-input" value="1" maxlength="2">
         </div>
@@ -281,6 +288,14 @@
     if (statusTxt && txt) statusTxt.innerText = txt;
   }
 
+  function setSeriesValue(code) {
+    const select = document.getElementById('seas-input');
+    const normalized = String(code || '').toLowerCase();
+    if (['s', 'w', 'm'].includes(normalized)) {
+      select.value = normalized;
+    }
+  }
+
   async function setupOCR() {
     if (!ocrWorker) {
       ocrWorker = await Tesseract.createWorker();
@@ -386,9 +401,9 @@
         document.getElementById('sub-input').value = exactMatch[1];
         document.getElementById('pap-input').value = exactMatch[2];
         const s = exactMatch[3].replace(/\//g, '').toUpperCase();
-        if (s === 'ON' || s === 'W') document.getElementById('seas-input').value = 'w';
-        else if (s === 'FM' || s === 'M') document.getElementById('seas-input').value = 'm';
-        else document.getElementById('seas-input').value = 's';
+        if (s === 'ON' || s === 'W') setSeriesValue('w');
+        else if (s === 'FM' || s === 'M') setSeriesValue('m');
+        else setSeriesValue('s');
         document.getElementById('yr-input').value = exactMatch[4];
 
         const qMatch = rawText.match(/Q(?:UESTION)?\s*[-/.:]?\s*(\d{1,2})\b/);
@@ -402,9 +417,9 @@
         const seasMatch = cleanText.match(/(ON|MJ|FM|O\/N|M\/J|F\/M|S|W|M)/);
         if (seasMatch) {
           const s = seasMatch[1].replace(/\//g, '');
-          if (s === 'ON' || s === 'W') document.getElementById('seas-input').value = 'w';
-          else if (s === 'FM' || s === 'M') document.getElementById('seas-input').value = 'm';
-          else document.getElementById('seas-input').value = 's';
+          if (s === 'ON' || s === 'W') setSeriesValue('w');
+          else if (s === 'FM' || s === 'M') setSeriesValue('m');
+          else setSeriesValue('s');
         }
 
         let yearMatch = cleanText.match(/20([0-3]\d)/);

@@ -50,7 +50,7 @@
     .modal-close { background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); width: 28px; height: 28px; border-radius: 7px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
     .modal-close:hover { background: #ef4444; border-color: #ef4444; color: #fff; }
     .modal-body { overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; }
-    .modal-section { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--bg); border-radius: 10px; padding: 10px; }
+    .modal-section { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--accent); border-radius: 10px; padding: 10px; }
     .modal-section h3 { font-family: 'blocky', display; font-weight: 250;font-size: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px; }
     .modal-note { font-size: 0.78rem; line-height: 1.45; color: var(--text); opacity: 0.92; }
     .modal-note strong { color: var(--text); }
@@ -61,8 +61,8 @@
     .rules-table th, .subjects-table th { color: var(--accent); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.4px; }
     .subjects-search { width: 100%; background: var(--nav-btn); border: 1px solid var(--accent); color: var(--text); border-radius: 7px; padding: 6px 9px; font-size: 0.78rem; outline: none; margin-bottom: 8px; }
     .subjects-scroll { max-height: 220px; overflow-y: auto; }
-    .code-pick-btn { background: var(--nav-btn); color: var(--accent); border: 1px solid var(--bg); border-radius: 5px; padding: 2px 6px; font-family: monospace; font-weight: 700; font-size: 0.74rem; cursor: pointer; transition: 0.15s; }
-    .code-pick-btn:hover { background: var(--accent); color: var(--text); }
+    .code-pick-btn { background: var(--nav-btn); color: var(--accent); border: 1px solid var(--accent); border-radius: 5px; padding: 2px 6px; font-family: monospace; font-weight: 700; font-size: 0.74rem; cursor: pointer; transition: 0.15s; }
+    .code-pick-btn:hover { background: var(--accent); color: var(--bg); }
     .level-tag { font-size: 0.68rem; opacity: 0.85; white-space: nowrap; }
 
     #media-box { width: 100%; aspect-ratio: 16 / 9; background: var(--card); border-radius: 12px; overflow: hidden; position: relative; border: 2px solid var(--accent); margin-bottom: 15px; }    
@@ -115,7 +115,7 @@
     .pdf-nav-bar::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
     .nav-jump-btn { font-family: 'blocky', display; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 0.45rem; font-weight: 100; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
     .nav-jump-btn:hover { background: var(--card); color: var(--accent); }
-    .nav-jump-btn.active { background: var(--accent); color: var(--text); }
+    .nav-jump-btn.active { background: var(--accent); color: var(--bg); }
 
     /* VIEWPORT-CONTAINED TRACK & SECTIONS */
     .pdf-sections-track { width: 100%; height: 70vh; max-height: 600px; min-height: 380px; display: flex; flex-direction: column; gap: 10px; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; border-radius: 8px; background: var(--card); border: 1px solid var(--accent); padding: 4px; }

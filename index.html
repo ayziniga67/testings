@@ -12,23 +12,15 @@
       font-family: 'blocky';
       src: url('./blocky.ttf') format('truetype');
       font-weight: 400;
-    }
-    :root {
-      --bg: #EBF1F5;
-      --card: #EBF1F5;
-      --accent: #010B13;
-      --text: #010B13;
-      --nav-btn: #EBF1F5;
-      --backdrop: color-mix(in srgb, var(--accent) 72%, transparent);
-      --border-subtle: color-mix(in srgb, var(--accent) 18%, transparent);
-      --paper-surface: #FFFFFF;
+    }             /*light*/      /*light*/           /*dark*/          /*dark*/             /*dark*/
+    :root { --bg: #EEEBDA; --card: #EEEBDA; --accent: #282B4A; --text: #282B4A;  --nav-btn: #282B4A; --backdrop: color-mix(in srgb, var(--accent) 72%, transparent); --border-subtle: color-mix(in srgb, var(--accent) 18%, transparent); --paper-surface: #FFFFFF;
     }
     [data-theme="dark"] {
-      --bg: #010B13;
-      --card: #010B13;
-      --accent: #EBF1F5;
-      --text: #EBF1F5;
-      --nav-btn: #010B13;
+      --bg: #282B4A;/*dark*/
+      --card: #282B4A;/*dark*/
+      --nav-btn: #282B4A;/*dark*/
+      --accent: #EEEBDA;/*light*/
+      --text: #EEEBDA;/*light*/
       --backdrop: color-mix(in srgb, #000000 72%, transparent);
       --border-subtle: color-mix(in srgb, var(--accent) 22%, transparent);
       --paper-surface: #FFFFFF;

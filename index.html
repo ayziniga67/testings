@@ -23,8 +23,18 @@
       --border-subtle: color-mix(in srgb, var(--accent) 18%, transparent);
       --paper-surface: #FFFFFF;
     }
+    [data-theme="dark"] {
+      --bg: #010B13;
+      --card: #010B13;
+      --accent: #EBF1F5;
+      --text: #EBF1F5;
+      --nav-btn: #010B13;
+      --backdrop: color-mix(in srgb, #000000 72%, transparent);
+      --border-subtle: color-mix(in srgb, var(--accent) 22%, transparent);
+      --paper-surface: #FFFFFF;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; transition: background 0.2s, color 0.2s; }
     .container { width: 100%; max-width: 450px; }
     
     .header { text-align: center; margin-bottom: 20px; color: var(--text); }
@@ -45,10 +55,18 @@
     #params-modal .modal-body,
     #params-modal .subjects-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
     #params-modal-title { font-family: 'blocky', 'Outfit', sans-serif; }
-    .params-trigger-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 12px; }
+    .params-trigger-wrap { width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; }
     .params-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--nav-btn); color: var(--text); border: 1px solid var(--accent); padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.4px; cursor: pointer; transition: background 0.15s, color 0.15s, transform 0.1s; white-space: nowrap; }
     .params-btn:hover { background: var(--accent); color: var(--bg); }
     .params-btn:active { transform: scale(0.97); }
+    
+    /* THEME SWITCH TOGGLE */
+    .theme-switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .theme-switch input { display: none; }
+    .theme-slider { width: 40px; height: 22px; background: var(--nav-btn); border: 1px solid var(--accent); border-radius: 999px; position: relative; transition: background 0.2s, border-color 0.2s; flex-shrink: 0; }
+    .theme-slider::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); transition: transform 0.2s ease; }
+    .theme-switch input:checked + .theme-slider::after { transform: translateX(18px); }
+    .theme-label { font-size: 0.7rem; font-weight: 600; color: var(--text); letter-spacing: 0.3px; min-width: 34px; }
     
     /* INPUT PARAMETERS MODAL */
     .modal-backdrop { position: fixed; inset: 0; background: var(--backdrop); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
@@ -156,6 +174,11 @@
   <div class="container">
     <div class="params-trigger-wrap">
       <button type="button" id="params-btn" class="params-btn" onclick="openInputParamsModal()">Input Guide (ⓘ)</button>
+      <label class="theme-switch" title="Toggle light / dark mode" aria-label="Toggle dark mode">
+        <input type="checkbox" id="theme-toggle" onchange="toggleTheme(this.checked)">
+        <span class="theme-slider"></span>
+        <span class="theme-label" id="theme-label">Light</span>
+      </label>
     </div>
 
     <!-- CAMERA SCANNER VIEW -->
@@ -344,6 +367,27 @@
 </div>
 
 <script>
+  // --- THEME TOGGLE (PERSISTED + SYSTEM DEFAULT) ---
+  function applyTheme(isDark) {
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    if (toggle) toggle.checked = isDark;
+    if (label) label.innerText = isDark ? 'Dark' : 'Light';
+  }
+
+  function toggleTheme(isDark) {
+    applyTheme(isDark);
+    try { localStorage.setItem('leakbridge-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+  }
+
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('leakbridge-theme'); } catch (e) {}
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved ? saved === 'dark' : prefersDark);
+  })();
+
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
   
   const MY_WORKER_URL = "https://proxy.questionscanner.workers.dev";
